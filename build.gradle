@@ -9,6 +9,12 @@ group = 'cn.jujutsucraft.addon'
 version = '0.1.0'
 archivesBaseName = 'jujutsucraft-addon'
 
+repositories {
+    maven {
+        url = 'https://maven.galacticraft.net/repository/gradle/'
+    }
+}
+
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 minecraft {
@@ -20,14 +26,19 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
+
             mods {
                 jujutsucraft_addon {
                     source sourceSets.main
                 }
             }
         }
+
         client {}
-        server { args '--nogui' }
+
+        server {
+            args '--nogui'
+        }
     }
 }
 
@@ -36,10 +47,16 @@ dependencies {
 }
 
 tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [mod_id: 'jujutsucraft_addon', mod_name: 'JujutsuCraft Effects Addon',
-                             mod_version: project.version, minecraft_version: '1.20.1',
-                             forge_version: '47.4.32']
+    var replaceProperties = [
+        mod_id: 'jujutsucraft_addon',
+        mod_name: 'JujutsuCraft Effects Addon',
+        mod_version: project.version,
+        minecraft_version: '1.20.1',
+        forge_version: '47.4.32'
+    ]
+
     inputs.properties replaceProperties
+
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties
     }
