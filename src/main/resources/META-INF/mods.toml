@@ -1,0 +1,33 @@
+
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="jujutsucraft_addon"
+version="${mod_version}"
+displayName="${mod_name}"
+description='''
+Custom visual effects addon for Jujutsu Craft v52.
+'''
+
+[[dependencies.jujutsucraft_addon]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.32,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.jujutsucraft_addon]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.jujutsucraft_addon]]
+modId="jujutsucraft"
+mandatory=true
+versionRange="[52,53)"
+ordering="AFTER"
+side="BOTH"
