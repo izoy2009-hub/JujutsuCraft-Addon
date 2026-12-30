@@ -10,8 +10,27 @@ version = '0.1.0'
 archivesBaseName = 'jujutsucraft-addon'
 
 repositories {
+    // Forge 相关依赖优先从官方 Maven 获取
     maven {
+        name = 'MinecraftForge'
+        url = 'https://maven.minecraftforge.net/'
+
+        content {
+            includeGroup 'net.minecraftforge'
+        }
+    }
+
+    // 普通 Java 依赖
+    mavenCentral()
+
+    // Galacticraft 仓库只用于补充 srgutils
+    maven {
+        name = 'GalacticraftSrgUtils'
         url = 'https://maven.galacticraft.net/repository/gradle/'
+
+        content {
+            includeModule 'net.minecraftforge', 'srgutils'
+        }
     }
 }
 
